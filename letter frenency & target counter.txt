@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char texts[25][150], target;
+    int freqAZ[26] = {0}, textCount, i, j;
+    int count, index, mode;
+
+    printf("Enter number of strings: ");
+    scanf("%d", &textCount);
+    getchar();
+
+    if (textCount < 1 || textCount > 25) {
+        printf("Invalid string count");
+        return 0;
+    }
+
+    for (i = 0; i < textCount; i++) {
+        printf("Enter string %d: ", i + 1);
+        fgets(texts[i], 150, stdin);
+    }
+
+    printf("Enter target character: ");
+    scanf(" %c", &target);
+
+    printf("1. Case Sensitive\n0. Case Insensitive\n");
+    printf("Enter mode: ");
+    scanf("%d", &mode);
+
+    for (i = 0; i < textCount; i++) {
+        count = 0;
+
+        for (j = 0; texts[i][j] != '\0'; j++) {
+            char ch = texts[i][j];
+
+            if (mode == 0) {
+                ch = tolower(ch);
+                target = tolower(target);
+            }
+
+            if (ch == target)
+                count++;
+        }
+
+        printf("String %d: %d times\n", i + 1, count);
+    }
+
+    printf("Enter string index (0 to %d): ", textCount - 1);
+    scanf("%d", &index);
+
+    if (index < 0 || index >= textCount) {
+        printf("Invalid string index");
+        return 0;
+    }
+
+    for (i = 0; texts[index][i] != '\0'; i++) {
+        char ch = toupper(texts[index][i]);
+
+        if (ch >= 'A' && ch <= 'Z')
+            freqAZ[ch - 'A']++;
+    }
+
+    printf("Character Frequencies:\n");
+
+    for (i = 0; i < 26; i++) {
+        if (freqAZ[i] > 0)
+            printf("%c = %d\n", 'A' + i, freqAZ[i]);
+    }
+
+    return 0;
+}
